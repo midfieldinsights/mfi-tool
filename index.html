@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project Management Research Tool</title>
+</head>
+<body>
+    <h1>Admin Panel</h1>
+    <form id="recordForm">
+        Client Name: <input type="text" id="client_name"><br>
+        Vendor Name: <input type="text" id="vendor_name"><br>
+        <button type="button" onclick="addRecord()">Add Record</button>
+    </form>
+    <br>
+    <a href="/download_excel">Download Excel Report</a>
+
+    <script>
+        function addRecord() {
+            fetch('/add_record', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    client_name: document.getElementById('client_name').value,
+                    vendor_name: document.getElementById('vendor_name').value,
+                    status: 'pending'
+                })
+            }).then(res => res.json()).then(data => {
+                alert('Record added with ID: ' + data.id);
+            });
+        }
+    </script>
+</body>
+</html>
